@@ -1,0 +1,66 @@
+# Step 1: Navigate to program folder
+cd ~/prgm7
+
+# Step 2: Start Minikube
+minikube start
+
+# Step 3: Check Minikube status
+minikube status
+
+# Step 4: Delete old deployment and services
+kubectl delete deployment nginx-deployment --ignore-not-found=true
+kubectl delete service nginx-service --ignore-not-found=true
+kubectl delete service nginx-deployment --ignore-not-found=true
+
+# Step 5: Create Deployment YAML file
+kubectl create deployment nginx-deployment \
+--image=nginx:latest \
+--replicas=2 \
+--port=80 \
+--dry-run=client -o yaml > nginx-deployment.yaml
+
+# Step 6: Create Service using expose command
+kubectl expose deployment nginx-deployment \
+--type=NodePort \
+--port=80 \
+--name=nginx-service \
+--dry-run=client -o yaml > nginx-service.yaml
+
+# Step 7: Open Deployment YAML file
+nano nginx-deployment.yaml
+
+# Step 8: Save and exit nano
+# Ctrl + O, Enter, Ctrl + X
+
+# Step 9: Open Service YAML file
+nano nginx-service.yaml
+
+# Step 10: Save and exit nano
+# Ctrl + O, Enter, Ctrl + X
+
+# Step 11: Apply Deployment
+kubectl apply -f nginx-deployment.yaml
+
+# Step 12: Apply Service
+kubectl apply -f nginx-service.yaml
+
+# Step 13: Check Deployments
+kubectl get deployments
+
+# Step 14: Check ReplicaSets
+kubectl get replicasets
+
+# Step 15: Check Pods
+kubectl get pods
+
+# Step 16: Check Services
+kubectl get services
+
+# Step 17: Open Nginx in browser
+minikube service nginx-service
+
+# Step 18: Display all resources
+kubectl get all
+
+# Step 19: Stop Minikube
+minikube stop
